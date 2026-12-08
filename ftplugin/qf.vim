@@ -1,8 +1,6 @@
 vim9script
 
-                 
-
-command! -range Remove {
+command! -buffer -range Remove {
     const [start: number, end: number] = [<line1>, <line2>]
     var new_list = []
     var idx = 0

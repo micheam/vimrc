@@ -60,11 +60,11 @@ def ShowInPopup(lines: list<string>)
     })
 enddef
 
-command GoPackage {
+command! -buffer GoPackage {
     echo GoPackage()
 }
 
-command -nargs=? GoDoc {
+command! -buffer -nargs=? GoDoc {
     ShowInPreview(GoDoc(<q-args>), "text")
 }
 

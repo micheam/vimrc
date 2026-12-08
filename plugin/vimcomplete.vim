@@ -25,7 +25,11 @@ var options = {
     },
 }
 
-if has('g:VimCompleteOptionsSet')
-    autocmd VimEnter * g:VimCompleteOptionsSet(options)
-endif
-
+augroup vimcomplete_settings
+    autocmd!
+    autocmd VimEnter * {
+        if exists('*g:VimCompleteOptionsSet')
+            g:VimCompleteOptionsSet(options)
+        endif
+    }
+augroup END

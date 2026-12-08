@@ -2,7 +2,7 @@ let g:lightline = {
             \ 'colorscheme': 'goodwolf',
             \ 'active': {
             \   'left': [ [ 'mode', 'paste' ], [ 'fugitive', 'filename' ], [ 'package' ] ],
-            \   'right': [ [ 'syntastic', 'lineinfo' ], ['percent'], [ 'fileformat', 'fileencoding', 'filetype' ] ]
+            \   'right': [ [ 'lineinfo' ], ['percent'], [ 'fileformat', 'fileencoding', 'filetype' ] ]
             \ },
             \ 'component_function': {
             \   'fugitive': 'LightlineFugitive',
@@ -12,12 +12,6 @@ let g:lightline = {
             \   'fileencoding': 'LightlineFileencoding',
             \   'mode': 'LightlineMode',
             \   'package': 'LightlinePackage',
-            \ },
-            \ 'component_expand': {
-            \   'syntastic': 'SyntasticStatuslineFlag',
-            \ },
-            \ 'component_type': {
-            \   'syntastic': 'error',
             \ },
             \ 'subseparator': { 'left': '|', 'right': '|' }
             \ }
@@ -32,8 +26,7 @@ endfunction
 
 function! LightlineFilename()
     let fname = expand('%:t')
-    return fname ==# 'ControlP' && has_key(g:lightline, 'ctrlp_item') ? g:lightline.ctrlp_item :
-                \ fname =~# '^__Tagbar__\|__Gundo\|NERD_tree' ? '' :
+    return fname =~# '^__Tagbar__' ? '' :
                 \ (LightlineReadonly() !=# '' ? LightlineReadonly() . ' ' : '') .
                 \ (fname !=# '' ? fname : '[No Name]') .
                 \ (LightlineModified() !=# '' ? ' ' . LightlineModified() : '')
@@ -45,7 +38,7 @@ endfunction
 
 function! LightlineFugitive()
     try
-        if expand('%:t') !~? 'Tagbar\|Gundo\|NERD' && exists('*FugitiveHead')
+        if expand('%:t') !~? 'Tagbar' && exists('*FugitiveHead')
             let mark = "\ue0a0 "
             let branch = FugitiveHead()
             return branch !=# '' ? mark.branch : ''
@@ -70,9 +63,6 @@ endfunction
 function! LightlineMode()
     let fname = expand('%:t')
     return fname =~# '^__Tagbar__' ? 'Tagbar' :
-                \ fname ==# '__Gundo__' ? 'Gundo' :
-                \ fname ==# '__Gundo_Preview__' ? 'Gundo Preview' :
-                \ fname =~# 'NERD_tree' ? 'NERDTree' :
                 \ winwidth(0) > 60 ? lightline#mode() : ''
 endfunction
 

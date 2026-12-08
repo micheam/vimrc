@@ -271,7 +271,8 @@ function! s:on_lsp_buffer_enabled() abort
     " nnoremap <plug>(lsp-document-symbol)
     nmap <buffer> <space><space> <plug>(lsp-document-symbol-search)
     " nnoremap <plug>(lsp-document-diagnostics)
-    nmap <buffer> K <plug>(lsp-hover) " or <plug>(lsp-hover-preview)
+    " <plug>(lsp-hover-preview) も使える
+    nmap <buffer> K <plug>(lsp-hover)
     " nnoremap <plug>(lsp-next-diagnostic)
     " nnoremap <plug>(lsp-next-diagnostic-nowrap)
     " nnoremap <plug>(lsp-next-error)

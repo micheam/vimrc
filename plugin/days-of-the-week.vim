@@ -20,6 +20,7 @@ function! DaysOfTheWeek()
     echom 'Thursday    Thu.'
     echom 'Friday      Fri.'
     echom 'Saturday    Sat.'
+    echom 'Sunday      Sun.'
 endfunction
 command! DaysOfTheWeek :call DaysOfTheWeek()
 

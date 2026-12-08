@@ -4,6 +4,8 @@ set shell=bash
 set helplang=ja,en
 set hlsearch
 set incsearch
+set ignorecase
+set smartcase
 set noswapfile
 set hidden
 set tabstop=4

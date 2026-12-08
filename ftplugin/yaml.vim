@@ -22,19 +22,6 @@ setlocal foldlevel=99
 setlocal nolist  # Hide tabs and trailing spaces visually
 setlocal nowrap  # Disable line wrapping
 
-# Search Settings:
-#
-# Enhancing search functionality can help navigate YAML files more effectively.
-setlocal ignorecase  # Search case insensitively
-setlocal smartcase   # Search case sensitively if the query contains uppercase letters
-
-# Backup Settings:
-#
-# Avoid creating swap and backup files that could clutter your directories
-# or interfere with version control systems.
-setlocal nobackup
-setlocal noswapfile
-
 # Auto Commands:
 #
 # Automatically strip trailing whitespace on save, which can prevent

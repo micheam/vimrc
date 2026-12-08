@@ -1,3 +1,3 @@
-set sw=2
-set noexpandtab
-set ts=4
+setlocal sw=2
+setlocal noexpandtab
+setlocal ts=4

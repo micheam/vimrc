@@ -8,7 +8,7 @@ var options = {
     completor: {
         shuffleEqualPriority: true,
         postfixHighlight: true,
-        triggerWordLen: 10
+        triggerWordLen: 3
     },
     buffer: { enable: true, priority: 10, urlComplete: true, envComplete: true },
     abbrev: { enable: true, priority: 10 },

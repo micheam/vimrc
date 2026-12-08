@@ -8,14 +8,12 @@ setlocal smartindent
 setlocal softtabstop=2
 setlocal tabstop=2
 
-# Syntax Highlighting and Folding:
+# Folding:
 #
-# Enabling syntax highlighting can significantly improve readability.
-# Additionally, setting up code folding based on indentation can help
-# manage large YAML files.
-syntax enable
-set foldmethod=indent
-set foldlevelstart=99
+# Setting up code folding based on indentation can help manage large
+# YAML files. Start with all folds open.
+setlocal foldmethod=indent
+setlocal foldlevel=99
 
 # Prevent Unwanted Spaces:
 #
@@ -41,9 +39,10 @@ setlocal noswapfile
 #
 # Automatically strip trailing whitespace on save, which can prevent
 # syntax errors in YAML files.
-autocmd! BufWritePre *.yaml {
-  :%s/\s\+$//e
-}
+augroup ftplugin_yaml
+  autocmd! * <buffer>
+  autocmd BufWritePre <buffer> :%s/\s\+$//e
+augroup END
 
 # Line Numbering:
 #

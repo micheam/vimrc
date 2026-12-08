@@ -43,7 +43,6 @@ endfunction
 " Highlight {{{1
 " ==============================================================================
 highlight LspErrorHighlight term=underline cterm=underline gui=underline
-highlight link LspErrorText GruvboxRedSign
 highlight lspReference term=underline cterm=underline
 
 " highlight PopupWindow ctermfg=LightCyan ctermbg=Magenta guibg=NONE guifg=LightCyan

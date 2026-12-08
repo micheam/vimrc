@@ -61,6 +61,7 @@ Plug "prettier/vim-prettier", {"do": "npm install --frozen-lockfile --omit=dev",
 
 # Colorscheme
 Plug "micheam/vim-paper"
+Plug "catppuccin/vim", {"as": "catppuccin"}
 Plug "cocopon/iceberg.vim"
 
 # Status line 

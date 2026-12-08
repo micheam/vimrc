@@ -1,5 +1,5 @@
 let g:lightline = {
-            \ 'colorscheme': 'goodwolf',
+            \ 'colorscheme': 'catppuccin_latte',
             \ 'active': {
             \   'left': [ [ 'mode', 'paste' ], [ 'fugitive', 'filename' ], [ 'package' ] ],
             \   'right': [ [ 'lineinfo' ], ['percent'], [ 'fileformat', 'fileencoding', 'filetype' ] ]

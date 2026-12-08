@@ -206,7 +206,7 @@ if executable('kotlin-language-server')
                     \ 'root_uri':{server_info->lsp#utils#path_to_uri(
                     \     lsp#utils#find_nearest_parent_file_directory(
                     \         lsp#utils#get_buffer_path(),
-                    \         ['settings.gradle.kts', 'settings.gradle', 'build.gradle.kts', 'build.grade', '.git/']
+                    \         ['settings.gradle.kts', 'settings.gradle', 'build.gradle.kts', 'build.gradle', '.git/']
                     \     ))},
                     \ 'allowlist': ['kotlin'],
                     \ 'initialization_options': v:null,
@@ -244,7 +244,7 @@ endif
 "
 " https://github.com/bash-lsp/bash-language-server
 if executable('bash-language-server')
-    augroup LspBuf
+    augroup LspBash
         au!
         autocmd User lsp_setup call lsp#register_server({
                     \ 'name': 'bash-language-server',
@@ -254,6 +254,7 @@ if executable('bash-language-server')
                     \ 'config': {},
                     \ 'workspace_config': {},
                     \ })
+    augroup END
 else
     call s:log("bash-language-server not found")
 endif

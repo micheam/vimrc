@@ -46,7 +46,7 @@ endfunction
 function! LightlineFugitive()
     try
         if expand('%:t') !~? 'Tagbar\|Gundo\|NERD' && exists('*FugitiveHead')
-            let mark = " "
+            let mark = "\ue0a0 "
             let branch = FugitiveHead()
             return branch !=# '' ? mark.branch : ''
         endif

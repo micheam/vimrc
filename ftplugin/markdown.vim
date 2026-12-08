@@ -34,7 +34,7 @@ def CodeFenceLines(lnum_start: number, lnum_end: number, lang: string): void
 enddef
 
 def CompleteLang(ArgLead: string, CmdLine: string, CursorPos: number): list<string>
-    return languages->filter((_, v) => v =~ $"^{ArgLead}")
+    return languages->copy()->filter((_, v) => v =~ $"^{ArgLead}")
 enddef
 
 command! -range -nargs=?  -complete=customlist,CompleteLang
@@ -46,7 +46,6 @@ command! -range -nargs=?  -complete=customlist,CompleteLang
 # markdown ファイルを編集する際には、conceallevel は 0
 # としたいが、参照する際には、conceallevel は 3 としたいことが多い。
 # ここでは、それらの切り替えを簡易に行うための関数を定義している。
-setlocal conceallevel=3
 command! ConcealEnable {
         setlocal conceallevel=3 
     }

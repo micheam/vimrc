@@ -68,6 +68,12 @@ command -nargs=? GoDoc {
     ShowInPreview(GoDoc(<q-args>), "text")
 }
 
+import autoload 'go_package.vim'
+augroup ftplugin_go_package
+    autocmd! * <buffer>
+    autocmd BufWritePost <buffer> go_package.Refresh(str2nr(expand('<abuf>')))
+augroup END
+
 setlocal foldmethod=syntax
 setlocal nofoldenable
 setlocal foldcolumn=0

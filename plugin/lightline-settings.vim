@@ -40,16 +40,7 @@ function! LightlineFilename()
 endfunction
 
 function! LightlinePackage()
-    if exists('b:package')
-        return b:package
-    endif 
-    try
-        let pkg = go#package()
-        let b:package = pkg
-        return pkg
-    catch
-    endtry
-    return ''
+    return &ft ==# 'go' ? go_package#Name() : ''
 endfunction
 
 function! LightlineFugitive()
